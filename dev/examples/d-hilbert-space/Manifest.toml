@@ -86,11 +86,11 @@ version = "1.1.3"
 
 [[deps.ApproximateGPs]]
 deps = ["AbstractGPs", "ChainRulesCore", "Distances", "Distributions", "FastGaussQuadrature", "FillArrays", "ForwardDiff", "GPLikelihoods", "IrrationalConstants", "KernelFunctions", "LinearAlgebra", "LogExpFunctions", "PDMats", "Random", "Reexport", "SparseArrays", "SpecialFunctions", "Statistics", "StatsBase", "Test"]
-git-tree-sha1 = "28dc3a33cb697750fe86ae06b084c134814d8bec"
+git-tree-sha1 = "b6c2576729c4c7ff8dcdf6860676008098600cdb"
 repo-rev = "master"
 repo-url = "/home/runner/work/ApproximateGPs.jl/ApproximateGPs.jl"
 uuid = "298c2ebc-0411-48ad-af38-99e88101b606"
-version = "0.4.6"
+version = "0.4.7"
 
 [[deps.ArgTools]]
 uuid = "0dad84c5-d112-42e6-8d28-ef12dabb789f"
