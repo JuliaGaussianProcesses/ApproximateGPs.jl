@@ -28,13 +28,17 @@ makedocs(;
             "examples/a-regression/index.md",
             "examples/b-classification/index.md",
             "examples/c-comparisons/index.md",
+            "examples/d-hilbert-space/index.md",
         ],
     ),
     modules=[ApproximateGPs],
     pages=[
         "Home" => "index.md",
         "userguide.md",
-        "API" => joinpath.(Ref("api"), ["index.md", "sparsevariational.md", "laplace.md"]),
+        "API" => joinpath.(
+            Ref("api"),
+            ["index.md", "sparsevariational.md", "laplace.md", "hilbertspace.md"],
+        ),
         "Examples" => JuliaGPsDocs.find_generated_examples(ApproximateGPs),
     ],
     checkdocs=:exports,
