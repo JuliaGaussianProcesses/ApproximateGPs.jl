@@ -52,6 +52,6 @@ jobs:
         if: matrix.coverage
       - name: Send coverage
         if: matrix.coverage
-        uses: codecov/codecov-action@v2
+        uses: codecov/codecov-action@v7
         with:
           file: lcov.info
