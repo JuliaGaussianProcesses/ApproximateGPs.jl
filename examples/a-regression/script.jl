@@ -107,9 +107,9 @@ using PDMats: PDMat
 
 function make_approx(m::SVGPModel, prior)
     ## Efficiently constructs S as A*Aᵀ
-    # Same as `Cholesky(LowerTriangular(m.A))`, which only uses the lower triangle of
-    # `m.A`, but without Zygote's rule for the `LowerTriangular` constructor, which fails
-    # on newer Julia versions.
+    ## Same as `Cholesky(LowerTriangular(m.A))` (only the lower triangle of `m.A` is
+    ## used), but without Zygote's rule for the `LowerTriangular` constructor, which
+    ## fails on newer Julia versions.
     S = PDMat(Cholesky(m.A, 'L', 0))
     q = MvNormal(m.m, S)
     fz = prior(m.z, jitter)
