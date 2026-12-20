@@ -185,12 +185,12 @@ loss(model, x, y)
 
 using IterTools: ncycle
 
-params = Flux.params(model)
+opt_state = Flux.setup(opt, model)
 Flux.train!(
-    (x, y) -> loss(model, x, y; num_data=N),
-    params,
+    (model, x, y) -> loss(model, x, y; num_data=N),
+    model,
     ncycle(data_loader, 300), # Train for 300 epochs
-    opt,
+    opt_state,
 )
 
 # Negative ELBO after training

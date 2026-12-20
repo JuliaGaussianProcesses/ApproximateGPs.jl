@@ -167,12 +167,8 @@
 
             # Train the SVGP model
             data = [(x, y)]
-            opt = Flux.Adam(0.001)
-
-            svgp_ps = Flux.params(svgp_model)
-            Flux.train!(
-                (x, y) -> svgp_loss(svgp_model, x, y), svgp_ps, ncycle(data, 20000), opt
-            )
+            opt_state = Flux.setup(Flux.Adam(0.001), svgp_model)
+            Flux.train!(svgp_loss, svgp_model, ncycle(data, 20000), opt_state)
 
             ## construct the posteriors
             f_gpr = make_gp(make_kernel(k_init))
