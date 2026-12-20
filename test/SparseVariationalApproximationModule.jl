@@ -152,7 +152,10 @@
                 fx = f(x, lik_noise)
                 fz = f(m.z, jitter)
 
-                S = PDMat(Cholesky(LowerTriangular(m.A)))
+                # Same as `Cholesky(LowerTriangular(m.A))` (only the lower triangle
+                # of `m.A` is used), but without Zygote's rule for the
+                # `LowerTriangular` constructor, which fails on newer Julia versions.
+                S = PDMat(Cholesky(m.A, 'L', 0))
                 q = MvNormal(m.m, S)
                 return SparseVariationalApproximation(fz, q), fx
             end
