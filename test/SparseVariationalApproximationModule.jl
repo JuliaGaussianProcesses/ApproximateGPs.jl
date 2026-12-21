@@ -152,7 +152,10 @@
                 fx = f(x, lik_noise)
                 fz = f(m.z, jitter)
 
-                S = PDMat(Cholesky(LowerTriangular(m.A)))
+                # Same as `Cholesky(LowerTriangular(m.A))` (only the lower triangle
+                # of `m.A` is used), but without Zygote's rule for the
+                # `LowerTriangular` constructor, which fails on newer Julia versions.
+                S = PDMat(Cholesky(m.A, 'L', 0))
                 q = MvNormal(m.m, S)
                 return SparseVariationalApproximation(fz, q), fx
             end
@@ -167,12 +170,8 @@
 
             # Train the SVGP model
             data = [(x, y)]
-            opt = Flux.Adam(0.001)
-
-            svgp_ps = Flux.params(svgp_model)
-            Flux.train!(
-                (x, y) -> svgp_loss(svgp_model, x, y), svgp_ps, ncycle(data, 20000), opt
-            )
+            opt_state = Flux.setup(Flux.Adam(0.001), svgp_model)
+            Flux.train!(svgp_loss, svgp_model, ncycle(data, 20000), opt_state)
 
             ## construct the posteriors
             f_gpr = make_gp(make_kernel(k_init))
