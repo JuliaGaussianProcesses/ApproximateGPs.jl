@@ -107,7 +107,10 @@ using PDMats: PDMat
 
 function make_approx(m::SVGPModel, prior)
     ## Efficiently constructs S as A*Aᵀ
-    S = PDMat(Cholesky(LowerTriangular(m.A)))
+    ## Same as `Cholesky(LowerTriangular(m.A))` (only the lower triangle of `m.A` is
+    ## used), but without Zygote's rule for the `LowerTriangular` constructor, which
+    ## fails on newer Julia versions.
+    S = PDMat(Cholesky(m.A, 'L', 0))
     q = MvNormal(m.m, S)
     fz = prior(m.z, jitter)
     return SparseVariationalApproximation(fz, q)
@@ -185,12 +188,12 @@ loss(model, x, y)
 
 using IterTools: ncycle
 
-params = Flux.params(model)
+opt_state = Flux.setup(opt, model)
 Flux.train!(
-    (x, y) -> loss(model, x, y; num_data=N),
-    params,
+    (model, x, y) -> loss(model, x, y; num_data=N),
+    model,
     ncycle(data_loader, 300), # Train for 300 epochs
-    opt,
+    opt_state,
 )
 
 # Negative ELBO after training
